@@ -317,6 +317,16 @@ class MainWindowController: PlayerWindowController {
 
   var sideBarStatus: SideBarViewType = .hidden
 
+  /// Width currently reserved for the playlist dock. A value of zero means the
+  /// playlist is not using the docked layout. Settings and plugin sidebars keep
+  /// their original overlay behavior.
+  private var playlistDockWidth: CGFloat = 0
+
+  /// The amount by which the window was enlarged when the playlist dock was
+  /// opened. The playlist is appended to the right, leaving the playback area
+  /// and the window's left edge unchanged.
+  private var playlistDockWindowExpansion: CGFloat = 0
+
   enum PIPStatus {
     case notInPIP
     case inPIP
@@ -442,6 +452,8 @@ class MainWindowController: PlayerWindowController {
 
   @IBOutlet weak var sideBarRightConstraint: NSLayoutConstraint!
   @IBOutlet weak var sideBarWidthConstraint: NSLayoutConstraint!
+  @IBOutlet weak var controlBarBottomTrailingConstraint: NSLayoutConstraint!
+  @IBOutlet weak var titleBarTrailingConstraint: NSLayoutConstraint!
   @IBOutlet weak var bottomBarBottomConstraint: NSLayoutConstraint!
   @IBOutlet weak var titleBarHeightConstraint: NSLayoutConstraint!
   @IBOutlet weak var oscTopMainViewTopConstraint: NSLayoutConstraint!
@@ -964,7 +976,12 @@ class MainWindowController: PlayerWindowController {
       let newWidth = videoView.userInterfaceLayoutDirection == .rightToLeft ?
           currentLocation.x - 2 : window!.frame.width - currentLocation.x - 2
       let maxWidth = min(sidebarMaxWidth, PlaylistMaxWidth)
-      sideBarWidthConstraint.constant = newWidth.clamped(to: PlaylistMinWidth...maxWidth)
+      let clampedWidth = newWidth.clamped(to: PlaylistMinWidth...maxWidth)
+      sideBarWidthConstraint.constant = clampedWidth
+      // Keep the video edge attached to the playlist edge while resizing the
+      // dock so the playlist never slides back over the picture.
+      playlistDockWidth = clampedWidth
+      setPlaylistDockLayoutInset(clampedWidth, animated: false)
     } else if !fsState.isFullscreen {
       guard !controlBarFloating.isDragging else { return }
 
@@ -1561,6 +1578,14 @@ class MainWindowController: PlayerWindowController {
 
     fsState.finishAnimating()
 
+    // If the playlist was opened while already in full screen there was no
+    // window frame to expand. Add that space after returning to windowed mode.
+    if playlistDockWidth > 0, playlistDockWindowExpansion == 0,
+       let dockedFrame = windowFrameForShowingPlaylistDock(width: playlistDockWidth) {
+      window?.aspectRatio = .zero
+      window?.setFrame(dockedFrame, display: true, animate: false)
+    }
+
     if Preference.bool(for: .blackOutMonitor) {
       removeBlackWindow()
     }
@@ -1771,6 +1796,33 @@ class MainWindowController: PlayerWindowController {
 
   func windowWillResize(_ sender: NSWindow, to frameSize: NSSize) -> NSSize {
     guard let window = window else { return frameSize }
+
+    if playlistDockWidth > 0, fsState == .windowed {
+      let videoSize = player.videoSizeForDisplay
+      if videoSize.0 > 0, videoSize.1 > 0 {
+        let videoAspect = CGFloat(videoSize.0) / CGFloat(videoSize.1)
+        let currentSize = sender.frame.size
+        let widthChange = abs(frameSize.width - currentSize.width)
+        let heightChange = abs(frameSize.height - currentSize.height)
+        var adjustedSize = frameSize
+
+        // The dock has a fixed width, so constrain the video portion rather
+        // than applying one proportional aspect ratio to the entire window.
+        if widthChange >= heightChange {
+          adjustedSize.width = max(frameSize.width, playlistDockWidth + minSize.width)
+          adjustedSize.height = (adjustedSize.width - playlistDockWidth) / videoAspect
+          if adjustedSize.height < minSize.height {
+            adjustedSize.height = minSize.height
+            adjustedSize.width = adjustedSize.height * videoAspect + playlistDockWidth
+          }
+        } else {
+          adjustedSize.height = max(frameSize.height, minSize.height)
+          adjustedSize.width = adjustedSize.height * videoAspect + playlistDockWidth
+        }
+        return adjustedSize
+      }
+    }
+
     if frameSize.height <= minSize.height || frameSize.width <= minSize.width {
       return window.aspectRatio.grow(toSize: minSize)
     }
@@ -1796,7 +1848,7 @@ class MainWindowController: PlayerWindowController {
       let cph = Preference.float(for: .controlBarPositionHorizontal)
       let cpv = Preference.float(for: .controlBarPositionVertical)
 
-      let windowWidth = window.frame.width
+      let windowWidth = max(window.frame.width - playlistDockWidth, 0)
       let margin: CGFloat = 10
       let minWindowWidth: CGFloat = 480 // 460 + 20 margin
       var xPos: CGFloat
@@ -1839,7 +1891,7 @@ class MainWindowController: PlayerWindowController {
       // window - 10 - controlBarFloating
       // controlBarFloating - 12 - oscFloatingTopView
       let margin: CGFloat = (10 + 12) * 2
-      let hide = (window.frame.width
+      let hide = (max(window.frame.width - playlistDockWidth, 0)
                     - fragControlView.frame.width
                     - maxWidth*2
                     - margin) < 0
@@ -1974,6 +2026,9 @@ class MainWindowController: PlayerWindowController {
     }
     // Don't hide UI when auto hide control bar is disabled
     guard force || Preference.bool(for: .enableControlBarAutoHide) else { return }
+    // A docked playlist no longer covers the playback controls. Keep the
+    // controls visible while the user is browsing the playlist.
+    guard force || playlistDockWidth == 0 else { return }
 
     animationState = .willHide
     player.refreshSyncUITimer()
@@ -2243,6 +2298,47 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - UI: Side bar
 
+  /// Return a window frame with room appended to the right for the playlist
+  /// dock. The playback area, window origin and height remain unchanged.
+  private func windowFrameForShowingPlaylistDock(width: CGFloat) -> NSRect? {
+    guard let window = window, fsState == .windowed else {
+      playlistDockWindowExpansion = 0
+      return nil
+    }
+
+    let currentFrame = window.frame
+    var targetFrame = currentFrame
+    targetFrame.size.width = currentFrame.width + width
+
+    playlistDockWindowExpansion = width
+    return targetFrame
+  }
+
+  /// Remove the window space previously added for the playlist dock.
+  private func windowFrameForHidingPlaylistDock() -> NSRect? {
+    guard let window = window, fsState == .windowed else { return nil }
+
+    var targetFrame = window.frame
+    targetFrame.size.width = max(minSize.width, targetFrame.width - playlistDockWindowExpansion)
+    return targetFrame
+  }
+
+  /// Apply or remove the non-overlapping playback area used by the playlist
+  /// dock. Bottom and top OSC layouts must end at the playlist's left edge so
+  /// their trailing buttons remain visible.
+  private func setPlaylistDockLayoutInset(_ width: CGFloat, animated: Bool) {
+    let videoConstant = -width
+    if animated {
+      videoViewConstraints[.right]?.animator().constant = videoConstant
+      controlBarBottomTrailingConstraint.animator().constant = width
+      titleBarTrailingConstraint.animator().constant = width
+    } else {
+      videoViewConstraints[.right]?.constant = videoConstant
+      controlBarBottomTrailingConstraint.constant = width
+      titleBarTrailingConstraint.constant = width
+    }
+  }
+
   /// Show the given sidebar.
   ///
   /// Normally the sidebar is revealed by sliding it into view. However if the macOS [System Settings](https://support.apple.com/guide/mac-help/change-system-settings-mh15217/mac)
@@ -2262,6 +2358,24 @@ class MainWindowController: PlayerWindowController {
     sidebarAnimationState = .willShow
     let width = type.width().clamped(to: 0...sidebarMaxWidth)
     sideBarWidthConstraint.constant = width
+    let isPlaylist: Bool
+    if case .playlist = type {
+      isPlaylist = true
+    } else {
+      isPlaylist = false
+    }
+    let playlistDockTargetFrame: NSRect?
+    if isPlaylist {
+      playlistDockWidth = width
+      playlistDockTargetFrame = windowFrameForShowingPlaylistDock(width: width)
+      // A fixed-width dock cannot be represented by NSWindow's proportional
+      // aspectRatio. windowWillResize handles the video aspect while docked.
+      window?.aspectRatio = .zero
+      showUI()
+      destroyTimer()
+    } else {
+      playlistDockTargetFrame = nil
+    }
     // The macOS setting could change at any point in time. Remember which type of animation is
     // being used. Avoid using fading when disabling animations as that animation will initially
     // malfunction if used with a short duration.
@@ -2290,6 +2404,12 @@ class MainWindowController: PlayerWindowController {
       } else {
         sideBarRightConstraint.animator().constant = 0
       }
+      if isPlaylist {
+        self.setPlaylistDockLayoutInset(width, animated: true)
+        if let targetFrame = playlistDockTargetFrame {
+          self.window?.animator().setFrame(targetFrame, display: true, animate: true)
+        }
+      }
     }) {
       self.sidebarAnimationState = .shown
       self.sideBarStatus = type
@@ -2300,6 +2420,8 @@ class MainWindowController: PlayerWindowController {
   func hideSideBar(animate: Bool = true, after: @escaping () -> Void = { }) {
     sidebarAnimationState = .willHide
     let currWidth = sideBarWidthConstraint.constant
+    let isHidingPlaylist = playlistDockWidth > 0
+    let playlistUndockTargetFrame = isHidingPlaylist ? windowFrameForHidingPlaylistDock() : nil
     // The macOS setting could change at any point in time. Remember which type of animation is
     // being used. Avoid using fading when disabling animations as that animation will initially
     // malfunction if used with a short duration.
@@ -2312,6 +2434,12 @@ class MainWindowController: PlayerWindowController {
         sideBarView.animator().alphaValue = 0
       } else {
         sideBarRightConstraint.animator().constant = -currWidth
+      }
+      if isHidingPlaylist {
+        self.setPlaylistDockLayoutInset(0, animated: animate)
+        if let targetFrame = playlistUndockTargetFrame {
+          self.window?.animator().setFrame(targetFrame, display: true, animate: animate)
+        }
       }
     }) {
       if self.sidebarAnimationState == .willHide {
@@ -2329,6 +2457,16 @@ class MainWindowController: PlayerWindowController {
           self.sideBarView.alphaValue = 1
         }
         self.sidebarAnimationState = .hidden
+        if isHidingPlaylist {
+          self.playlistDockWidth = 0
+          self.playlistDockWindowExpansion = 0
+          let videoSize = self.player.videoSizeForDisplay
+          if videoSize.0 > 0, videoSize.1 > 0 {
+            self.window?.aspectRatio = NSSize(width: videoSize.0, height: videoSize.1)
+          }
+          self.updateWindowParametersForMPV()
+          self.updateTimer()
+        }
         after()
       }
       self.window?.resetCursorRects()
@@ -2720,12 +2858,14 @@ class MainWindowController: PlayerWindowController {
     let screen = player.info.justStartedFile ? determineScreenToUse(window) : window.selectDefaultScreen()
     let screenRect = screen.visibleFrame
     let screenSize = screenRect.size
+    let availableVideoSize = NSSize(width: max(screenSize.width - playlistDockWidth, 1),
+                                    height: screenSize.height)
 
     let (width, height) = player.videoSizeForDisplay
 
     // set aspect ratio
     let originalVideoSize = NSSize(width: width, height: height)
-    window.aspectRatio = originalVideoSize
+    window.aspectRatio = playlistDockWidth > 0 ? .zero : originalVideoSize
     pip.aspectRatio = originalVideoSize
 
     var rect: NSRect
@@ -2772,7 +2912,7 @@ class MainWindowController: PlayerWindowController {
       if player.info.justStartedFile {
         let sizeBefore = videoSize
         if resizePreference == .fitScreen {
-          videoSize = videoSize.shrink(toSize: screenSize)
+          videoSize = videoSize.shrink(toSize: availableVideoSize)
           if sizeBefore != videoSize {
             log("Resized window to \(videoSize) to fit in screen")
           }
@@ -2785,33 +2925,39 @@ class MainWindowController: PlayerWindowController {
         }
       }
       // check screen size
-      videoSize = videoSize.satisfyMaxSizeWithSameAspectRatio(screenSize)
+      videoSize = videoSize.satisfyMaxSizeWithSameAspectRatio(availableVideoSize)
       // guard min size
       // must be slightly larger than the min size, or it will crash when the min size is auto saved as window frame size.
       videoSize = videoSize.satisfyMinSizeWithSameAspectRatio(minSize)
+      let targetWindowSize = NSSize(width: videoSize.width + playlistDockWidth,
+                                    height: videoSize.height)
       if shouldApplyInitialWindowSize {
         // check if have geometry set (initial window position/size)
-        if let wfg = windowFrameFromGeometry(newSize: videoSize, screen: screen) {
+        if let wfg = windowFrameFromGeometry(newSize: targetWindowSize, screen: screen) {
           rect = wfg
           log("Adjusted window frame based on geometry option: \(rect)")
         } else {
-          rect = videoSize.centeredRect(in: screenRect)
+          rect = targetWindowSize.centeredRect(in: screenRect)
           log("Centered window in screen: \(rect)")
         }
       } else if player.info.justStartedFile, resizePreference == .fitScreen {
-        rect = screenRect.centeredResize(to: videoSize)
+        rect = screenRect.centeredResize(to: targetWindowSize)
         log("Centered window in screen and resized: \(rect)")
       } else {
-        rect = frame.centeredResize(to: videoSize)
+        rect = frame.centeredResize(to: targetWindowSize)
         log("Resized window preserving centering: \(rect)")
       }
     } else if shouldApplyInitialWindowSize {
-      rect = originalVideoSize.centeredRect(in: screenRect)
+      let targetWindowSize = NSSize(width: originalVideoSize.width + playlistDockWidth,
+                                    height: originalVideoSize.height)
+      rect = targetWindowSize.centeredRect(in: screenRect)
       log("Centered original sized window in screen: \(rect)")
     } else {
       // user is navigating in playlist. remain same window width.
-      let newHeight = frame.width / CGFloat(width) * CGFloat(height)
-      let newSize = NSSize(width: frame.width, height: newHeight).satisfyMinSizeWithSameAspectRatio(minSize)
+      let videoWidth = max(frame.width - playlistDockWidth, 1)
+      let newHeight = videoWidth / CGFloat(width) * CGFloat(height)
+      let newSize = NSSize(width: frame.width,
+                           height: max(newHeight, minSize.height))
       rect = frame.centeredResize(to: newSize)
       log("Adjusted height of window preserving width: \(rect)")
     }
@@ -2853,7 +2999,8 @@ class MainWindowController: PlayerWindowController {
   func updateWindowParametersForMPV(withFrame frame: NSRect? = nil) {
     guard let window = self.window else { return }
     if let videoWidth = player.info.videoWidth {
-      let windowScale = Double((frame ?? window.frame).width) / Double(videoWidth)
+      let videoAreaWidth = max((frame ?? window.frame).width - playlistDockWidth, 1)
+      let windowScale = Double(videoAreaWidth) / Double(videoWidth)
       player.info.cachedWindowScale = windowScale
       player.mpv.setDouble(MPVProperty.windowScale, windowScale, level: .verbose)
     }
@@ -2875,6 +3022,17 @@ class MainWindowController: PlayerWindowController {
     let scalef = CGFloat(scale)
     finalSize.width *= scalef
     finalSize.height *= scalef
+    if playlistDockWidth > 0 {
+      let availableVideoSize = NSSize(width: max(screenFrame.width - playlistDockWidth, 1),
+                                      height: screenFrame.height)
+      let fittedVideoSize = finalSize.shrink(toSize: availableVideoSize)
+        .satisfyMinSizeWithSameAspectRatio(minSize)
+      let dockedWindowSize = NSSize(width: fittedVideoSize.width + playlistDockWidth,
+                                    height: fittedVideoSize.height)
+      newFrame = window.frame.centeredResize(to: dockedWindowSize).constrain(in: screenFrame)
+      window.setFrame(newFrame, display: true, animate: true)
+      return
+    }
     // set size
     if finalSize.width > screenFrame.size.width || finalSize.height > screenFrame.size.height {
       // if final size is bigger than screen
