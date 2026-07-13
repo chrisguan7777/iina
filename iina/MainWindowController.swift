@@ -538,6 +538,19 @@ class MainWindowController: PlayerWindowController {
 
   lazy var subPopoverView = playlistView.subPopover?.contentViewController?.view
 
+  /// A subtle visual boundary between the video and a docked playlist. Keep
+  /// this separate from `sideBarView` because that view removes all of its
+  /// subviews whenever a sidebar is closed.
+  private lazy var playlistDockSeparatorView: NSBox = {
+    let separator = NSBox()
+    separator.boxType = .custom
+    separator.borderType = .noBorder
+    separator.fillColor = NSColor.separatorColor.withAlphaComponent(0.65)
+    separator.translatesAutoresizingMaskIntoConstraints = false
+    separator.isHidden = true
+    return separator
+  }()
+
   var videoViewConstraints: [NSLayoutConstraint.Attribute: NSLayoutConstraint] = [:]
   private var oscFloatingLeadingTrailingConstraint: [NSLayoutConstraint]?
 
@@ -612,6 +625,7 @@ class MainWindowController: PlayerWindowController {
     guard let cv = window.contentView else { return }
     cv.autoresizesSubviews = false
     addVideoViewToWindow()
+    addPlaylistDockSeparatorToWindow()
 
     // gesture recognizer
     cv.addGestureRecognizer(magnificationGestureRecognizer)
@@ -763,6 +777,17 @@ class MainWindowController: PlayerWindowController {
       videoViewConstraints[attr] = NSLayoutConstraint(item: videoView, attribute: attr, relatedBy: .equal, toItem: cv, attribute: attr, multiplier: 1, constant: 0)
       videoViewConstraints[attr]!.isActive = true
     }
+  }
+
+  private func addPlaylistDockSeparatorToWindow() {
+    guard let cv = window?.contentView else { return }
+    cv.addSubview(playlistDockSeparatorView, positioned: .below, relativeTo: sideBarView)
+    NSLayoutConstraint.activate([
+      playlistDockSeparatorView.trailingAnchor.constraint(equalTo: sideBarView.leadingAnchor),
+      playlistDockSeparatorView.topAnchor.constraint(equalTo: sideBarView.topAnchor),
+      playlistDockSeparatorView.bottomAnchor.constraint(equalTo: sideBarView.bottomAnchor),
+      playlistDockSeparatorView.widthAnchor.constraint(equalToConstant: 1)
+    ])
   }
 
   private func setupOSCToolbarButtons(_ buttons: [Preference.ToolBarButton]) {
@@ -2503,6 +2528,7 @@ class MainWindowController: PlayerWindowController {
     } else {
       playlistDockTargetFrame = nil
     }
+    playlistDockSeparatorView.isHidden = !isPlaylist
     // The macOS setting could change at any point in time. Remember which type of animation is
     // being used. Avoid using fading when disabling animations as that animation will initially
     // malfunction if used with a short duration.
@@ -2598,6 +2624,7 @@ class MainWindowController: PlayerWindowController {
         }
         self.sidebarAnimationState = .hidden
         if isHidingPlaylist {
+          self.playlistDockSeparatorView.isHidden = true
           self.playlistDockWidth = 0
           self.playlistDockWindowExpansion = 0
           let videoSize = self.player.videoSizeForDisplay
