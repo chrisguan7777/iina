@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "تغییر به تصویر در تصویر";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "معکوس";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "با کلیک روی دکمهٔ جلو:";
+"Bck-Ck-Cel.title" = "با کلیک روی دکمهٔ عقب:";
+"FwN-Nx-Itm.title" = "رسانه بعدی";
+"FwN-Pv-Itm.title" = "رسانه قبلی";
+"FwN-Pa-Itm.title" = "مکث/ادامه";
+"FwN-Fu-Itm.title" = "تغییر به تمام صفحه";
+"FwN-Hi-Itm.title" = "مخفی کردن OSC";
+"FwN-Pi-Itm.title" = "تغییر به تصویر در تصویر";
+"FwN-AB-Itm.title" = "حلقه A-B";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "هیچکدام";
+"BkN-Nx-Itm.title" = "رسانه بعدی";
+"BkN-Pv-Itm.title" = "رسانه قبلی";
+"BkN-Pa-Itm.title" = "مکث/ادامه";
+"BkN-Fu-Itm.title" = "تغییر به تمام صفحه";
+"BkN-Hi-Itm.title" = "مخفی کردن OSC";
+"BkN-Pi-Itm.title" = "تغییر به تصویر در تصویر";
+"BkN-AB-Itm.title" = "حلقه A-B";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "هیچکدام";

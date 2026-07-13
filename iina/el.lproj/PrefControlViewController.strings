@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Εναλλαγή σε Εικόνα-σε-Εικόνα";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Αντιστροφή";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Κλικ προς τα εμπρός:";
+"Bck-Ck-Cel.title" = "Κλικ προς τα πίσω:";
+"FwN-Nx-Itm.title" = "Επόμενο Μέσο";
+"FwN-Pv-Itm.title" = "Προηγούμενο";
+"FwN-Pa-Itm.title" = "Pause / Resume";
+"FwN-Fu-Itm.title" = "Toggle fullscreen";
+"FwN-Hi-Itm.title" = "Hide OSC";
+"FwN-Pi-Itm.title" = "Εναλλαγή σε Εικόνα-σε-Εικόνα";
+"FwN-AB-Itm.title" = "Επανάληψη Α-Β";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Κανένα";
+"BkN-Nx-Itm.title" = "Επόμενο Μέσο";
+"BkN-Pv-Itm.title" = "Προηγούμενο";
+"BkN-Pa-Itm.title" = "Pause / Resume";
+"BkN-Fu-Itm.title" = "Toggle fullscreen";
+"BkN-Hi-Itm.title" = "Hide OSC";
+"BkN-Pi-Itm.title" = "Εναλλαγή σε Εικόνα-σε-Εικόνα";
+"BkN-AB-Itm.title" = "Επανάληψη Α-Β";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Κανένα";

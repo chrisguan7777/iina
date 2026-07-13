@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Toggle Picture-in-Picture";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "വിപരീതമാക്കുക";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "ഫോർവേഡ് ക്ലിക്ക് ചെയ്യുമ്പോൾ:";
+"Bck-Ck-Cel.title" = "ബാക്ക് ക്ലിക്ക് ചെയ്യുമ്പോൾ:";
+"FwN-Nx-Itm.title" = "Next Media";
+"FwN-Pv-Itm.title" = "Previous Media";
+"FwN-Pa-Itm.title" = "Pause / Resume";
+"FwN-Fu-Itm.title" = "Toggle fullscreen";
+"FwN-Hi-Itm.title" = "Hide OSC";
+"FwN-Pi-Itm.title" = "Toggle Picture-in-Picture";
+"FwN-AB-Itm.title" = "A-B loop";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "None";
+"BkN-Nx-Itm.title" = "Next Media";
+"BkN-Pv-Itm.title" = "Previous Media";
+"BkN-Pa-Itm.title" = "Pause / Resume";
+"BkN-Fu-Itm.title" = "Toggle fullscreen";
+"BkN-Hi-Itm.title" = "Hide OSC";
+"BkN-Pi-Itm.title" = "Toggle Picture-in-Picture";
+"BkN-AB-Itm.title" = "A-B loop";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "None";

@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Aktif/nonaktifkan Picture-in-Picture";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Balikkan";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Saat tombol maju diklik:";
+"Bck-Ck-Cel.title" = "Saat tombol kembali diklik:";
+"FwN-Nx-Itm.title" = "Media Berikutnya";
+"FwN-Pv-Itm.title" = "Media Sebelumnya";
+"FwN-Pa-Itm.title" = "Jeda / Lanjut";
+"FwN-Fu-Itm.title" = "Aktif/nonaktifkan layar penuh";
+"FwN-Hi-Itm.title" = "Sembunyikan OSC";
+"FwN-Pi-Itm.title" = "Aktif/nonaktifkan Picture-in-Picture";
+"FwN-AB-Itm.title" = "Perulangan A-B";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Tidak ada";
+"BkN-Nx-Itm.title" = "Media Berikutnya";
+"BkN-Pv-Itm.title" = "Media Sebelumnya";
+"BkN-Pa-Itm.title" = "Jeda / Lanjut";
+"BkN-Fu-Itm.title" = "Aktif/nonaktifkan layar penuh";
+"BkN-Hi-Itm.title" = "Sembunyikan OSC";
+"BkN-Pi-Itm.title" = "Aktif/nonaktifkan Picture-in-Picture";
+"BkN-AB-Itm.title" = "Perulangan A-B";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Tidak ada";

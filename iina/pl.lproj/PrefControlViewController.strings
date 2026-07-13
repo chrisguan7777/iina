@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Przełącz tryb Obraz-w-obrazie";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Odwróć";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Kliknięcie przycisku Dalej:";
+"Bck-Ck-Cel.title" = "Kliknięcie przycisku Wstecz:";
+"FwN-Nx-Itm.title" = "Następny plik";
+"FwN-Pv-Itm.title" = "Poprzedni plik";
+"FwN-Pa-Itm.title" = "Pauza / Wznowienie";
+"FwN-Fu-Itm.title" = "Tryb pełnoekranowy";
+"FwN-Hi-Itm.title" = "Ukryj interfejs";
+"FwN-Pi-Itm.title" = "Przełącz tryb Obraz-w-obrazie";
+"FwN-AB-Itm.title" = "Pętla A-B";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "--";
+"BkN-Nx-Itm.title" = "Następny plik";
+"BkN-Pv-Itm.title" = "Poprzedni plik";
+"BkN-Pa-Itm.title" = "Pauza / Wznowienie";
+"BkN-Fu-Itm.title" = "Tryb pełnoekranowy";
+"BkN-Hi-Itm.title" = "Ukryj interfejs";
+"BkN-Pi-Itm.title" = "Przełącz tryb Obraz-w-obrazie";
+"BkN-AB-Itm.title" = "Pętla A-B";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "--";

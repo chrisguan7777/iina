@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Commuta Picture-in-Picture";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Inverteix";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "En fer clic a Avança:";
+"Bck-Ck-Cel.title" = "En fer clic a Enrere:";
+"FwN-Nx-Itm.title" = "Següent fitxer";
+"FwN-Pv-Itm.title" = "Fitxer anterior";
+"FwN-Pa-Itm.title" = "Pausa / Reprèn";
+"FwN-Fu-Itm.title" = "Commuta pantalla completa";
+"FwN-Hi-Itm.title" = "Amaga OSC";
+"FwN-Pi-Itm.title" = "Commuta Picture-in-Picture";
+"FwN-AB-Itm.title" = "Bucle A-B";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Cap";
+"BkN-Nx-Itm.title" = "Següent fitxer";
+"BkN-Pv-Itm.title" = "Fitxer anterior";
+"BkN-Pa-Itm.title" = "Pausa / Reprèn";
+"BkN-Fu-Itm.title" = "Commuta pantalla completa";
+"BkN-Hi-Itm.title" = "Amaga OSC";
+"BkN-Pi-Itm.title" = "Commuta Picture-in-Picture";
+"BkN-AB-Itm.title" = "Bucle A-B";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Cap";

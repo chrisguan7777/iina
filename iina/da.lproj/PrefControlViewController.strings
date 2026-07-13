@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Aktiver billede-i-billede";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Omvend";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Klik fremad:";
+"Bck-Ck-Cel.title" = "Klik tilbage:";
+"FwN-Nx-Itm.title" = "Næste medie";
+"FwN-Pv-Itm.title" = "Forrige medie";
+"FwN-Pa-Itm.title" = "Pause / Genoptag";
+"FwN-Fu-Itm.title" = "Toggle fuldskærmsvisning";
+"FwN-Hi-Itm.title" = "Skjul OSC";
+"FwN-Pi-Itm.title" = "Aktiver billede-i-billede";
+"FwN-AB-Itm.title" = "A-B løkke";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Ingen";
+"BkN-Nx-Itm.title" = "Næste medie";
+"BkN-Pv-Itm.title" = "Forrige medie";
+"BkN-Pa-Itm.title" = "Pause / Genoptag";
+"BkN-Fu-Itm.title" = "Toggle fuldskærmsvisning";
+"BkN-Hi-Itm.title" = "Skjul OSC";
+"BkN-Pi-Itm.title" = "Aktiver billede-i-billede";
+"BkN-AB-Itm.title" = "A-B løkke";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Ingen";

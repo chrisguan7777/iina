@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Activer/désactiver le mode Incrustation";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Inverser";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Clic sur Suivant :";
+"Bck-Ck-Cel.title" = "Clic sur Précédent :";
+"FwN-Nx-Itm.title" = "Fichier suivant";
+"FwN-Pv-Itm.title" = "Fichier précédent";
+"FwN-Pa-Itm.title" = "Pause / Lecture";
+"FwN-Fu-Itm.title" = "Basculer en plein écran";
+"FwN-Hi-Itm.title" = "Cacher l'OSC";
+"FwN-Pi-Itm.title" = "Activer/désactiver le mode Incrustation";
+"FwN-AB-Itm.title" = "Boucle A-B";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Aucun";
+"BkN-Nx-Itm.title" = "Fichier suivant";
+"BkN-Pv-Itm.title" = "Fichier précédent";
+"BkN-Pa-Itm.title" = "Pause / Lecture";
+"BkN-Fu-Itm.title" = "Basculer en plein écran";
+"BkN-Hi-Itm.title" = "Cacher l'OSC";
+"BkN-Pi-Itm.title" = "Activer/désactiver le mode Incrustation";
+"BkN-AB-Itm.title" = "Boucle A-B";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Aucun";

@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Zapnúť/vypnúť Picture-in-Picture";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Obrátiť";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Kliknutie dopredu:";
+"Bck-Ck-Cel.title" = "Kliknutie dozadu:";
+"FwN-Nx-Itm.title" = "Ďalší súbor";
+"FwN-Pv-Itm.title" = "Predchádzajúci Súbor";
+"FwN-Pa-Itm.title" = "Pozastaviť / Spustiť";
+"FwN-Fu-Itm.title" = "Zobraziť na celej obrazovke";
+"FwN-Hi-Itm.title" = "Skryť OSC";
+"FwN-Pi-Itm.title" = "Zapnúť/vypnúť Picture-in-Picture";
+"FwN-AB-Itm.title" = "A-B slučka";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Prázdne";
+"BkN-Nx-Itm.title" = "Ďalší súbor";
+"BkN-Pv-Itm.title" = "Predchádzajúci Súbor";
+"BkN-Pa-Itm.title" = "Pozastaviť / Spustiť";
+"BkN-Fu-Itm.title" = "Zobraziť na celej obrazovke";
+"BkN-Hi-Itm.title" = "Skryť OSC";
+"BkN-Pi-Itm.title" = "Zapnúť/vypnúť Picture-in-Picture";
+"BkN-AB-Itm.title" = "A-B slučka";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Prázdne";

@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Toggle Picture-in-Picture";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Обръщане";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "При щракване напред:";
+"Bck-Ck-Cel.title" = "При щракване назад:";
+"FwN-Nx-Itm.title" = "Next Media";
+"FwN-Pv-Itm.title" = "Previous Media";
+"FwN-Pa-Itm.title" = "Pause / Resume";
+"FwN-Fu-Itm.title" = "Toggle fullscreen";
+"FwN-Hi-Itm.title" = "Hide OSC";
+"FwN-Pi-Itm.title" = "Toggle Picture-in-Picture";
+"FwN-AB-Itm.title" = "А-В повторение";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Няма";
+"BkN-Nx-Itm.title" = "Next Media";
+"BkN-Pv-Itm.title" = "Previous Media";
+"BkN-Pa-Itm.title" = "Pause / Resume";
+"BkN-Fu-Itm.title" = "Toggle fullscreen";
+"BkN-Hi-Itm.title" = "Hide OSC";
+"BkN-Pi-Itm.title" = "Toggle Picture-in-Picture";
+"BkN-AB-Itm.title" = "А-В повторение";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Няма";

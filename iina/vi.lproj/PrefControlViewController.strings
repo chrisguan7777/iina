@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Hình trong hình";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Đảo ngược";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Khi bấm nút Tiến:";
+"Bck-Ck-Cel.title" = "Khi bấm nút Lùi:";
+"FwN-Nx-Itm.title" = "Phương tiện tiếp theo";
+"FwN-Pv-Itm.title" = "Phương tiện trước đó";
+"FwN-Pa-Itm.title" = "Tạm dừng/Tiếp tục";
+"FwN-Fu-Itm.title" = "Chuyển đổi toàn màn hình";
+"FwN-Hi-Itm.title" = "Ẩn OSC";
+"FwN-Pi-Itm.title" = "Hình trong hình";
+"FwN-AB-Itm.title" = "Lặp A-B";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Không";
+"BkN-Nx-Itm.title" = "Phương tiện tiếp theo";
+"BkN-Pv-Itm.title" = "Phương tiện trước đó";
+"BkN-Pa-Itm.title" = "Tạm dừng/Tiếp tục";
+"BkN-Fu-Itm.title" = "Chuyển đổi toàn màn hình";
+"BkN-Hi-Itm.title" = "Ẩn OSC";
+"BkN-Pi-Itm.title" = "Hình trong hình";
+"BkN-AB-Itm.title" = "Lặp A-B";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Không";

@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Vaihda kuva kuvassa -tilaa";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Käänteinen";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Eteenpäin-painikkeen napsautus:";
+"Bck-Ck-Cel.title" = "Takaisin-painikkeen napsautus:";
+"FwN-Nx-Itm.title" = "Seuraava media";
+"FwN-Pv-Itm.title" = "Edellinen media";
+"FwN-Pa-Itm.title" = "Tauota /Jatka";
+"FwN-Fu-Itm.title" = "Vaihda koko näytön tilaa";
+"FwN-Hi-Itm.title" = "Piilota OSC";
+"FwN-Pi-Itm.title" = "Vaihda kuva kuvassa -tilaa";
+"FwN-AB-Itm.title" = "A–B-silmukka";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Ei mitään";
+"BkN-Nx-Itm.title" = "Seuraava media";
+"BkN-Pv-Itm.title" = "Edellinen media";
+"BkN-Pa-Itm.title" = "Tauota /Jatka";
+"BkN-Fu-Itm.title" = "Vaihda koko näytön tilaa";
+"BkN-Hi-Itm.title" = "Piilota OSC";
+"BkN-Pi-Itm.title" = "Vaihda kuva kuvassa -tilaa";
+"BkN-AB-Itm.title" = "A–B-silmukka";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Ei mitään";

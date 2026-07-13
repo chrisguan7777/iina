@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Tokkel Beeld-in-beeld";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Keer om";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Vorentoe-klik:";
+"Bck-Ck-Cel.title" = "Terug-klik:";
+"FwN-Nx-Itm.title" = "Volgende media";
+"FwN-Pv-Itm.title" = "Vorige media";
+"FwN-Pa-Itm.title" = "Laat wag / hervat";
+"FwN-Fu-Itm.title" = "Tokkel volskerm";
+"FwN-Hi-Itm.title" = "Versteek OSB";
+"FwN-Pi-Itm.title" = "Tokkel Beeld-in-beeld";
+"FwN-AB-Itm.title" = "A-B-lus";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Geen";
+"BkN-Nx-Itm.title" = "Volgende media";
+"BkN-Pv-Itm.title" = "Vorige media";
+"BkN-Pa-Itm.title" = "Laat wag / hervat";
+"BkN-Fu-Itm.title" = "Tokkel volskerm";
+"BkN-Hi-Itm.title" = "Versteek OSB";
+"BkN-Pi-Itm.title" = "Tokkel Beeld-in-beeld";
+"BkN-AB-Itm.title" = "A-B-lus";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Geen";

@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Режим «Картинка в картинці»";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Інвертувати";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Натискання кнопки «Вперед»:";
+"Bck-Ck-Cel.title" = "Натискання кнопки «Назад»:";
+"FwN-Nx-Itm.title" = "Наступний файл";
+"FwN-Pv-Itm.title" = "Попередній файл";
+"FwN-Pa-Itm.title" = "Пауза/Відновити";
+"FwN-Fu-Itm.title" = "Повноекранний режим";
+"FwN-Hi-Itm.title" = "Приховання панелі керування";
+"FwN-Pi-Itm.title" = "Режим «Картинка в картинці»";
+"FwN-AB-Itm.title" = "Цикл A—B";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "—";
+"BkN-Nx-Itm.title" = "Наступний файл";
+"BkN-Pv-Itm.title" = "Попередній файл";
+"BkN-Pa-Itm.title" = "Пауза/Відновити";
+"BkN-Fu-Itm.title" = "Повноекранний режим";
+"BkN-Hi-Itm.title" = "Приховання панелі керування";
+"BkN-Pi-Itm.title" = "Режим «Картинка в картинці»";
+"BkN-AB-Itm.title" = "Цикл A—B";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "—";

@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "להיכנס/לצאת ממצב תמונה בתוך תמונה";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "היפוך";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "בלחיצה על קדימה:";
+"Bck-Ck-Cel.title" = "בלחיצה על אחורה:";
+"FwN-Nx-Itm.title" = "מדיה הבאה";
+"FwN-Pv-Itm.title" = "מדיה קודמת";
+"FwN-Pa-Itm.title" = "להשהות/לחדש";
+"FwN-Fu-Itm.title" = "להיכנס/לצאת ממצב מסך מלא";
+"FwN-Hi-Itm.title" = "להסתיר את ה-OSD";
+"FwN-Pi-Itm.title" = "להיכנס/לצאת ממצב תמונה בתוך תמונה";
+"FwN-AB-Itm.title" = "לולאת א-ב";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "ללא פעולה";
+"BkN-Nx-Itm.title" = "מדיה הבאה";
+"BkN-Pv-Itm.title" = "מדיה קודמת";
+"BkN-Pa-Itm.title" = "להשהות/לחדש";
+"BkN-Fu-Itm.title" = "להיכנס/לצאת ממצב מסך מלא";
+"BkN-Hi-Itm.title" = "להסתיר את ה-OSD";
+"BkN-Pi-Itm.title" = "להיכנס/לצאת ממצב תמונה בתוך תמונה";
+"BkN-AB-Itm.title" = "לולאת א-ב";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "ללא פעולה";

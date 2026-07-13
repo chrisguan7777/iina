@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Kép a képben";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Fordított";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Előre gomb megnyomásakor:";
+"Bck-Ck-Cel.title" = "Vissza gomb megnyomásakor:";
+"FwN-Nx-Itm.title" = "Következő média";
+"FwN-Pv-Itm.title" = "Előző média";
+"FwN-Pa-Itm.title" = "Szünet/Folytatás";
+"FwN-Fu-Itm.title" = "Váltás teljes képernyőre";
+"FwN-Hi-Itm.title" = "OSC elrejtése";
+"FwN-Pi-Itm.title" = "Kép a képben";
+"FwN-AB-Itm.title" = "A-B ciklus";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Egyik sem";
+"BkN-Nx-Itm.title" = "Következő média";
+"BkN-Pv-Itm.title" = "Előző média";
+"BkN-Pa-Itm.title" = "Szünet/Folytatás";
+"BkN-Fu-Itm.title" = "Váltás teljes képernyőre";
+"BkN-Hi-Itm.title" = "OSC elrejtése";
+"BkN-Pi-Itm.title" = "Kép a képben";
+"BkN-AB-Itm.title" = "A-B ciklus";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Egyik sem";

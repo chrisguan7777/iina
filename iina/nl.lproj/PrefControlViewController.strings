@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Schakel beeld-in-beeld in/uit";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Omkeren";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Klik op vooruit:";
+"Bck-Ck-Cel.title" = "Klik op terug:";
+"FwN-Nx-Itm.title" = "Open volgende bestand";
+"FwN-Pv-Itm.title" = "Open vorige bestand";
+"FwN-Pa-Itm.title" = "Pauzeren/hervatten";
+"FwN-Fu-Itm.title" = "Schermvullende weergave";
+"FwN-Hi-Itm.title" = "Afspeelregelaars verbergen";
+"FwN-Pi-Itm.title" = "Schakel beeld-in-beeld in/uit";
+"FwN-AB-Itm.title" = "Herhaal gedeelte";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Geen";
+"BkN-Nx-Itm.title" = "Open volgende bestand";
+"BkN-Pv-Itm.title" = "Open vorige bestand";
+"BkN-Pa-Itm.title" = "Pauzeren/hervatten";
+"BkN-Fu-Itm.title" = "Schermvullende weergave";
+"BkN-Hi-Itm.title" = "Afspeelregelaars verbergen";
+"BkN-Pi-Itm.title" = "Schakel beeld-in-beeld in/uit";
+"BkN-AB-Itm.title" = "Herhaal gedeelte";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Geen";

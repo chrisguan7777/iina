@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Přepnout obraz v obrazu";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Obrátit";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Kliknutí vpřed:";
+"Bck-Ck-Cel.title" = "Kliknutí zpět:";
+"FwN-Nx-Itm.title" = "Další soubor";
+"FwN-Pv-Itm.title" = "Předchozí soubor";
+"FwN-Pa-Itm.title" = "Pozastavit/pokračovat";
+"FwN-Fu-Itm.title" = "Přepnout režim celé obrazovky";
+"FwN-Hi-Itm.title" = "Skrýt ovladač na obrazovce";
+"FwN-Pi-Itm.title" = "Přepnout obraz v obrazu";
+"FwN-AB-Itm.title" = "Smyčka";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "-";
+"BkN-Nx-Itm.title" = "Další soubor";
+"BkN-Pv-Itm.title" = "Předchozí soubor";
+"BkN-Pa-Itm.title" = "Pozastavit/pokračovat";
+"BkN-Fu-Itm.title" = "Přepnout režim celé obrazovky";
+"BkN-Hi-Itm.title" = "Skrýt ovladač na obrazovce";
+"BkN-Pi-Itm.title" = "Přepnout obraz v obrazu";
+"BkN-AB-Itm.title" = "Smyčka";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "-";

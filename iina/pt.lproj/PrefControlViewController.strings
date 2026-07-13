@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Activar Picture in Picture";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Inverter";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Ao clicar em Avançar:";
+"Bck-Ck-Cel.title" = "Ao clicar em Recuar:";
+"FwN-Nx-Itm.title" = "Ficheiro seguinte";
+"FwN-Pv-Itm.title" = "Ficheiro anterior";
+"FwN-Pa-Itm.title" = "Pausa / Retomar";
+"FwN-Fu-Itm.title" = "Alternar ecrã completo";
+"FwN-Hi-Itm.title" = "Ocultar OSC";
+"FwN-Pi-Itm.title" = "Activar Picture in Picture";
+"FwN-AB-Itm.title" = "Loop A-B";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Nenhum";
+"BkN-Nx-Itm.title" = "Ficheiro seguinte";
+"BkN-Pv-Itm.title" = "Ficheiro anterior";
+"BkN-Pa-Itm.title" = "Pausa / Retomar";
+"BkN-Fu-Itm.title" = "Alternar ecrã completo";
+"BkN-Hi-Itm.title" = "Ocultar OSC";
+"BkN-Pi-Itm.title" = "Activar Picture in Picture";
+"BkN-AB-Itm.title" = "Loop A-B";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Nenhum";

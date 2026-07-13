@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Växla bild-i-bild";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Omvänd";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Klick framåt:";
+"Bck-Ck-Cel.title" = "Klick bakåt:";
+"FwN-Nx-Itm.title" = "Nästa media";
+"FwN-Pv-Itm.title" = "Föregående media";
+"FwN-Pa-Itm.title" = "Pausa / fortsätta";
+"FwN-Fu-Itm.title" = "Växla fullskärm";
+"FwN-Hi-Itm.title" = "Gömma skärmkontroller";
+"FwN-Pi-Itm.title" = "Växla bild-i-bild";
+"FwN-AB-Itm.title" = "A–B-loop";
+"FwN-Rs-Itm.title" = "Återställ hastighet";
+"FwN-No-Itm.title" = "Inget";
+"BkN-Nx-Itm.title" = "Nästa media";
+"BkN-Pv-Itm.title" = "Föregående media";
+"BkN-Pa-Itm.title" = "Pausa / fortsätta";
+"BkN-Fu-Itm.title" = "Växla fullskärm";
+"BkN-Hi-Itm.title" = "Gömma skärmkontroller";
+"BkN-Pi-Itm.title" = "Växla bild-i-bild";
+"BkN-AB-Itm.title" = "A–B-loop";
+"BkN-Rs-Itm.title" = "Återställ hastighet";
+"BkN-No-Itm.title" = "Inget";

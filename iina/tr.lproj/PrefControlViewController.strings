@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Resim İçinde Resim’i aç/kapat";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Tersine çevir";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "İleri düğmesine tıklandığında:";
+"Bck-Ck-Cel.title" = "Geri düğmesine tıklandığında:";
+"FwN-Nx-Itm.title" = "Sonraki Ortam";
+"FwN-Pv-Itm.title" = "Önceki Ortam";
+"FwN-Pa-Itm.title" = "Duraklat/Sürdür";
+"FwN-Fu-Itm.title" = "Tam Ekrana Geç";
+"FwN-Hi-Itm.title" = "OSC’yi Gizle";
+"FwN-Pi-Itm.title" = "Resim İçinde Resim’i aç/kapat";
+"FwN-AB-Itm.title" = "A–B döngüsü";
+"FwN-Rs-Itm.title" = "Hızı sıfırla";
+"FwN-No-Itm.title" = "Yok";
+"BkN-Nx-Itm.title" = "Sonraki Ortam";
+"BkN-Pv-Itm.title" = "Önceki Ortam";
+"BkN-Pa-Itm.title" = "Duraklat/Sürdür";
+"BkN-Fu-Itm.title" = "Tam Ekrana Geç";
+"BkN-Hi-Itm.title" = "OSC’yi Gizle";
+"BkN-Pi-Itm.title" = "Resim İçinde Resim’i aç/kapat";
+"BkN-AB-Itm.title" = "A–B döngüsü";
+"BkN-Rs-Itm.title" = "Hızı sıfırla";
+"BkN-No-Itm.title" = "Yok";

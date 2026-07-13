@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "화면 속 화면 전환/복귀";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "반전";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "앞으로 버튼 클릭 시:";
+"Bck-Ck-Cel.title" = "뒤로 버튼 클릭 시:";
+"FwN-Nx-Itm.title" = "다음 파일";
+"FwN-Pv-Itm.title" = "이전 파일";
+"FwN-Pa-Itm.title" = "일시 정지 / 재생";
+"FwN-Fu-Itm.title" = "전체 화면 전환";
+"FwN-Hi-Itm.title" = "OSC 숨기기";
+"FwN-Pi-Itm.title" = "화면 속 화면 전환/복귀";
+"FwN-AB-Itm.title" = "구간 반복";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "동작 없음";
+"BkN-Nx-Itm.title" = "다음 파일";
+"BkN-Pv-Itm.title" = "이전 파일";
+"BkN-Pa-Itm.title" = "일시 정지 / 재생";
+"BkN-Fu-Itm.title" = "전체 화면 전환";
+"BkN-Hi-Itm.title" = "OSC 숨기기";
+"BkN-Pi-Itm.title" = "화면 속 화면 전환/복귀";
+"BkN-AB-Itm.title" = "구간 반복";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "동작 없음";

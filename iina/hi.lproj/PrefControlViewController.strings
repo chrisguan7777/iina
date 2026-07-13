@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "टॉगल पिक्चर-इन-पिक्चर";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "उल्टा करें";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "फ़ॉरवर्ड क्लिक पर:";
+"Bck-Ck-Cel.title" = "बैक क्लिक पर:";
+"FwN-Nx-Itm.title" = "अगला मीडिया";
+"FwN-Pv-Itm.title" = "पिछला मीडिया";
+"FwN-Pa-Itm.title" = "ठहरें / रिज्यूम";
+"FwN-Fu-Itm.title" = "पूर्णस्क्रीन चालू करें";
+"FwN-Hi-Itm.title" = "OSC छिपाएँ";
+"FwN-Pi-Itm.title" = "टॉगल पिक्चर-इन-पिक्चर";
+"FwN-AB-Itm.title" = "A-B लूप";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "कोई नहीं";
+"BkN-Nx-Itm.title" = "अगला मीडिया";
+"BkN-Pv-Itm.title" = "पिछला मीडिया";
+"BkN-Pa-Itm.title" = "ठहरें / रिज्यूम";
+"BkN-Fu-Itm.title" = "पूर्णस्क्रीन चालू करें";
+"BkN-Hi-Itm.title" = "OSC छिपाएँ";
+"BkN-Pi-Itm.title" = "टॉगल पिक्चर-इन-पिक्चर";
+"BkN-AB-Itm.title" = "A-B लूप";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "कोई नहीं";

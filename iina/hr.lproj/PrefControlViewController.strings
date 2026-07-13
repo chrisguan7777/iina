@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Uključi/isključi sliku u slici";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Obrnuto";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Klik naprijed:";
+"Bck-Ck-Cel.title" = "Klik natrag:";
+"FwN-Nx-Itm.title" = "Sljedeći medij";
+"FwN-Pv-Itm.title" = "Prethodni medij";
+"FwN-Pa-Itm.title" = "Zaustavi/Nastavi";
+"FwN-Fu-Itm.title" = "Uključi/isključi cjeloekranski prikaz";
+"FwN-Hi-Itm.title" = "Sakrij kontrole";
+"FwN-Pi-Itm.title" = "Uključi/isključi sliku u slici";
+"FwN-AB-Itm.title" = "A-B petlja";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Ništa";
+"BkN-Nx-Itm.title" = "Sljedeći medij";
+"BkN-Pv-Itm.title" = "Prethodni medij";
+"BkN-Pa-Itm.title" = "Zaustavi/Nastavi";
+"BkN-Fu-Itm.title" = "Uključi/isključi cjeloekranski prikaz";
+"BkN-Hi-Itm.title" = "Sakrij kontrole";
+"BkN-Pi-Itm.title" = "Uključi/isključi sliku u slici";
+"BkN-AB-Itm.title" = "A-B petlja";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Ništa";

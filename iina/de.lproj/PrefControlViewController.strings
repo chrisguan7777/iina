@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Bild-in-Bild Modus";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Umkehren";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Vorwärtsklick:";
+"Bck-Ck-Cel.title" = "Zurückklick:";
+"FwN-Nx-Itm.title" = "Nächste Datei";
+"FwN-Pv-Itm.title" = "Vorherige Datei";
+"FwN-Pa-Itm.title" = "Pause/Wiedergabe";
+"FwN-Fu-Itm.title" = "Vollbildmodus ein/aus";
+"FwN-Hi-Itm.title" = "Steuerelemente ausblenden";
+"FwN-Pi-Itm.title" = "Bild-in-Bild Modus";
+"FwN-AB-Itm.title" = "A-B-Schleife";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Keine Aktion";
+"BkN-Nx-Itm.title" = "Nächste Datei";
+"BkN-Pv-Itm.title" = "Vorherige Datei";
+"BkN-Pa-Itm.title" = "Pause/Wiedergabe";
+"BkN-Fu-Itm.title" = "Vollbildmodus ein/aus";
+"BkN-Hi-Itm.title" = "Steuerelemente ausblenden";
+"BkN-Pi-Itm.title" = "Bild-in-Bild Modus";
+"BkN-AB-Itm.title" = "A-B-Schleife";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Keine Aktion";

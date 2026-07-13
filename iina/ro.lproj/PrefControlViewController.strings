@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Activează Picture-in-Picture";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Inversează";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "La clic pe Înainte:";
+"Bck-Ck-Cel.title" = "La clic pe Înapoi:";
+"FwN-Nx-Itm.title" = "Elementul media următor";
+"FwN-Pv-Itm.title" = "Elementul media precedent";
+"FwN-Pa-Itm.title" = "Pauză/Redare";
+"FwN-Fu-Itm.title" = "Activează ecran complet";
+"FwN-Hi-Itm.title" = "Ascunde OSC";
+"FwN-Pi-Itm.title" = "Activează Picture-in-Picture";
+"FwN-AB-Itm.title" = "Buclă A-B";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Fără";
+"BkN-Nx-Itm.title" = "Elementul media următor";
+"BkN-Pv-Itm.title" = "Elementul media precedent";
+"BkN-Pa-Itm.title" = "Pauză/Redare";
+"BkN-Fu-Itm.title" = "Activează ecran complet";
+"BkN-Hi-Itm.title" = "Ascunde OSC";
+"BkN-Pi-Itm.title" = "Activează Picture-in-Picture";
+"BkN-AB-Itm.title" = "Buclă A-B";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Fără";

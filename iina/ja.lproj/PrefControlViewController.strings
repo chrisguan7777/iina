@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "ピクチャインピクチャの切り替え";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "反転";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "進むボタンのクリック時:";
+"Bck-Ck-Cel.title" = "戻るボタンのクリック時:";
+"FwN-Nx-Itm.title" = "次のメディア";
+"FwN-Pv-Itm.title" = "前のメディア";
+"FwN-Pa-Itm.title" = "一時停止 / 再生";
+"FwN-Fu-Itm.title" = "フルスクリーン切り替え";
+"FwN-Hi-Itm.title" = "OSCを隠す";
+"FwN-Pi-Itm.title" = "ピクチャインピクチャの切り替え";
+"FwN-AB-Itm.title" = "A-Bリピート";
+"FwN-Rs-Itm.title" = "速度をリセット";
+"FwN-No-Itm.title" = "なし";
+"BkN-Nx-Itm.title" = "次のメディア";
+"BkN-Pv-Itm.title" = "前のメディア";
+"BkN-Pa-Itm.title" = "一時停止 / 再生";
+"BkN-Fu-Itm.title" = "フルスクリーン切り替え";
+"BkN-Hi-Itm.title" = "OSCを隠す";
+"BkN-Pi-Itm.title" = "ピクチャインピクチャの切り替え";
+"BkN-AB-Itm.title" = "A-Bリピート";
+"BkN-Rs-Itm.title" = "速度をリセット";
+"BkN-No-Itm.title" = "なし";

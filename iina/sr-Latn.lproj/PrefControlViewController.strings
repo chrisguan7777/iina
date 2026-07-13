@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Uključi/isključi sliku u slici";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Obrni";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Klik unapred:";
+"Bck-Ck-Cel.title" = "Klik unazad:";
+"FwN-Nx-Itm.title" = "Naredna datoteka";
+"FwN-Pv-Itm.title" = "Prethodna datoteka";
+"FwN-Pa-Itm.title" = "Pauziraj/nastavi";
+"FwN-Fu-Itm.title" = "Uključi/isključi rеžim cеlog еkrana";
+"FwN-Hi-Itm.title" = "Sakrij kontrole na ekranu";
+"FwN-Pi-Itm.title" = "Uključi/isključi sliku u slici";
+"FwN-AB-Itm.title" = "A-B petlja";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "Nema";
+"BkN-Nx-Itm.title" = "Naredna datoteka";
+"BkN-Pv-Itm.title" = "Prethodna datoteka";
+"BkN-Pa-Itm.title" = "Pauziraj/nastavi";
+"BkN-Fu-Itm.title" = "Uključi/isključi rеžim cеlog еkrana";
+"BkN-Hi-Itm.title" = "Sakrij kontrole na ekranu";
+"BkN-Pi-Itm.title" = "Uključi/isključi sliku u slici";
+"BkN-AB-Itm.title" = "A-B petlja";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "Nema";

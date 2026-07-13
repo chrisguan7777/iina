@@ -171,3 +171,6 @@
 
 /* Class = "NSButtonCell"; title = "Allow opening the same file in multiple windows"; ObjectID = "Z7U-cf-ezr"; */
 "Z7U-cf-ezr.title" = "同じファイルの複数ウインドウ表示を許可";
+
+/* Class = "NSButtonCell"; title = "Open playlist by default"; ObjectID = "dpl-opn-cel"; */
+"dpl-opn-cel.title" = "デフォルトでプレイリストを開く";
