@@ -327,6 +327,12 @@ class MainWindowController: PlayerWindowController {
   /// and the window's left edge unchanged.
   private var playlistDockWindowExpansion: CGFloat = 0
 
+  /// The video layer normally follows changes to the window's backing layer.
+  /// While the playlist is docked, however, the playback view is deliberately
+  /// narrower than the window. Preserve the normal mask while temporarily
+  /// keeping the OpenGL layer pinned to the playback view's bounds.
+  private var playlistDockVideoLayerAutoresizingMask: CAAutoresizingMask?
+
   enum PIPStatus {
     case notInPIP
     case inPIP
@@ -1831,6 +1837,10 @@ class MainWindowController: PlayerWindowController {
 
   func windowDidResize(_ notification: Notification) {
     guard let window = window else { return }
+
+    if playlistDockWidth > 0 {
+      syncPlaylistDockVideoLayerSize()
+    }
     
     if case .animating(_, _, _) = fsState {
       forceDraw("window resized during animated enter or exit full screen")
@@ -2298,6 +2308,53 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - UI: Side bar
 
+  /// Prevent the OpenGL layer from independently following the window's
+  /// backing layer while the playlist occupies a separate dock on the right.
+  private func beginPlaylistDockVideoLayerSizeLock() {
+    let layer = videoView.videoLayer
+    if playlistDockVideoLayerAutoresizingMask == nil {
+      playlistDockVideoLayerAutoresizingMask = layer.autoresizingMask
+    }
+
+    CATransaction.begin()
+    CATransaction.setDisableActions(true)
+    layer.autoresizingMask = []
+    layer.removeAnimation(forKey: "bounds")
+    layer.removeAnimation(forKey: "position")
+    layer.frame = videoView.bounds
+    CATransaction.commit()
+  }
+
+  /// Keep the model and presentation geometry of the OpenGL layer equal to
+  /// the Auto Layout-controlled video view throughout the dock animation.
+  private func syncPlaylistDockVideoLayerSize() {
+    guard playlistDockVideoLayerAutoresizingMask != nil else { return }
+
+    let layer = videoView.videoLayer
+    CATransaction.begin()
+    CATransaction.setDisableActions(true)
+    layer.removeAnimation(forKey: "bounds")
+    layer.removeAnimation(forKey: "position")
+    layer.frame = videoView.bounds
+    CATransaction.commit()
+  }
+
+  /// Restore IINA's normal layer resizing behavior after the playlist and
+  /// window have both returned to their undocked geometry.
+  private func endPlaylistDockVideoLayerSizeLock() {
+    guard let autoresizingMask = playlistDockVideoLayerAutoresizingMask else { return }
+
+    let layer = videoView.videoLayer
+    CATransaction.begin()
+    CATransaction.setDisableActions(true)
+    layer.removeAnimation(forKey: "bounds")
+    layer.removeAnimation(forKey: "position")
+    layer.autoresizingMask = autoresizingMask
+    layer.frame = videoView.bounds
+    CATransaction.commit()
+    playlistDockVideoLayerAutoresizingMask = nil
+  }
+
   /// Return a window frame with room appended to the right for the playlist
   /// dock. The playback area, window origin and height remain unchanged.
   private func windowFrameForShowingPlaylistDock(width: CGFloat) -> NSRect? {
@@ -2395,6 +2452,9 @@ class MainWindowController: PlayerWindowController {
     NSLayoutConstraint.activate(constraintsV)
     var viewController = viewController
     viewController.downShift = titleBarView.frame.height
+    if isPlaylist {
+      beginPlaylistDockVideoLayerSizeLock()
+    }
     // show sidebar
     NSAnimationContext.runAnimationGroup({ (context) in
       context.duration = AccessibilityPreferences.adjustedDuration(SideBarAnimationDuration)
@@ -2413,6 +2473,9 @@ class MainWindowController: PlayerWindowController {
     }) {
       self.sidebarAnimationState = .shown
       self.sideBarStatus = type
+      if isPlaylist {
+        self.syncPlaylistDockVideoLayerSize()
+      }
       self.window?.resetCursorRects()
     }
   }
@@ -2466,6 +2529,7 @@ class MainWindowController: PlayerWindowController {
           }
           self.updateWindowParametersForMPV()
           self.updateTimer()
+          self.endPlaylistDockVideoLayerSizeLock()
         }
         after()
       }
