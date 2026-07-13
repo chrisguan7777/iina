@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "Enter/Exit picture-in-picture";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "Reverse";
+
+/* Mouse forward/back click actions */
+"Fwd-Ck-Cel.title" = "Forward click to:";
+"Bck-Ck-Cel.title" = "Back click to:";
+"FwN-Nx-Itm.title" = "Play next file";
+"FwN-Pv-Itm.title" = "Play previous file";
+"FwN-Pa-Itm.title" = "Pause/Resume";
+"FwN-Fu-Itm.title" = "Enter/Exit full screen";
+"FwN-Hi-Itm.title" = "Hide OSC";
+"FwN-Pi-Itm.title" = "Enter/Exit picture-in-picture";
+"FwN-AB-Itm.title" = "A-B loop";
+"FwN-Rs-Itm.title" = "Reset speed";
+"FwN-No-Itm.title" = "None";
+"BkN-Nx-Itm.title" = "Play next file";
+"BkN-Pv-Itm.title" = "Play previous file";
+"BkN-Pa-Itm.title" = "Pause/Resume";
+"BkN-Fu-Itm.title" = "Enter/Exit full screen";
+"BkN-Hi-Itm.title" = "Hide OSC";
+"BkN-Pi-Itm.title" = "Enter/Exit picture-in-picture";
+"BkN-AB-Itm.title" = "A-B loop";
+"BkN-Rs-Itm.title" = "Reset speed";
+"BkN-No-Itm.title" = "None";

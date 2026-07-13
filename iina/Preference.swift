@@ -263,6 +263,7 @@ struct Preference {
     static let volumeScrollAmount = Key("volumeScrollAmount")
     static let playbackSpeedScrollAmount = Key("playbackSpeedScrollAmount")
     static let verticalScrollAction = Key("verticalScrollAction")
+    static let reverseVerticalScrollDirection = Key("reverseVerticalScrollDirection")
     static let horizontalScrollAction = Key("horizontalScrollAction")
 
     static let videoViewAcceptsFirstMouse = Key("videoViewAcceptsFirstMouse")
@@ -270,6 +271,8 @@ struct Preference {
     static let doubleClickAction = Key("doubleClickAction")
     static let rightClickAction = Key("rightClickAction")
     static let middleClickAction = Key("middleClickAction")
+    static let forwardClickAction = Key("forwardClickAction")
+    static let backClickAction = Key("backClickAction")
     static let pinchAction = Key("pinchAction")
     static let forceTouchAction = Key("forceTouchAction")
 
@@ -427,6 +430,8 @@ struct Preference {
     case togglePIP
     case abLoop
     case resetSpeed
+    case nextMedia
+    case previousMedia
 
     static var defaultValue = MouseClickAction.none
 
@@ -997,12 +1002,15 @@ struct Preference {
     .volumeScrollAmount: 3,
     .playbackSpeedScrollAmount: 3,
     .verticalScrollAction: ScrollAction.volume.rawValue,
+    .reverseVerticalScrollDirection: false,
     .horizontalScrollAction: ScrollAction.seek.rawValue,
     .videoViewAcceptsFirstMouse: false,
     .singleClickAction: MouseClickAction.hideOSC.rawValue,
     .doubleClickAction: MouseClickAction.fullscreen.rawValue,
     .rightClickAction: MouseClickAction.pause.rawValue,
     .middleClickAction: MouseClickAction.none.rawValue,
+    .forwardClickAction: MouseClickAction.nextMedia.rawValue,
+    .backClickAction: MouseClickAction.previousMedia.rawValue,
     .pinchAction: PinchAction.windowSize.rawValue,
     .forceTouchAction: MouseClickAction.none.rawValue,
 

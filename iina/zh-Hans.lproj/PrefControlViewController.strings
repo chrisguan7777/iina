@@ -171,3 +171,28 @@
 
 /* Class = "NSMenuItem"; title = "Enter/Exit picture-in-picture"; ObjectID = "3Pm-nn-HpB"; */
 "3Pm-nn-HpB.title" = "切换“画中画”模式";
+
+/* Class = "NSButtonCell"; title = "Reverse"; ObjectID = "RvC-Vt-Scr"; */
+"RvC-Vt-Scr.title" = "反转方向";
+
+/* 鼠标前进键和后退键单击动作 */
+"Fwd-Ck-Cel.title" = "前进单击时:";
+"Bck-Ck-Cel.title" = "后退单击时:";
+"FwN-Nx-Itm.title" = "播放下一个文件";
+"FwN-Pv-Itm.title" = "播放上一个文件";
+"FwN-Pa-Itm.title" = "暂停 / 继续";
+"FwN-Fu-Itm.title" = "切换全屏";
+"FwN-Hi-Itm.title" = "隐藏播放控制";
+"FwN-Pi-Itm.title" = "切换“画中画”模式";
+"FwN-AB-Itm.title" = "A-B 循环";
+"FwN-Rs-Itm.title" = "重置速度";
+"FwN-No-Itm.title" = "无";
+"BkN-Nx-Itm.title" = "播放下一个文件";
+"BkN-Pv-Itm.title" = "播放上一个文件";
+"BkN-Pa-Itm.title" = "暂停 / 继续";
+"BkN-Fu-Itm.title" = "切换全屏";
+"BkN-Hi-Itm.title" = "隐藏播放控制";
+"BkN-Pi-Itm.title" = "切换“画中画”模式";
+"BkN-AB-Itm.title" = "A-B 循环";
+"BkN-Rs-Itm.title" = "重置速度";
+"BkN-No-Itm.title" = "无";

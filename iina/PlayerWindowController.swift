@@ -47,6 +47,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
   internal lazy var doubleClickAction: Preference.MouseClickAction = Preference.enum(for: .doubleClickAction)
   internal lazy var horizontalScrollAction: Preference.ScrollAction = Preference.enum(for: .horizontalScrollAction)
   internal lazy var verticalScrollAction: Preference.ScrollAction = Preference.enum(for: .verticalScrollAction)
+  internal lazy var reverseVerticalScrollDirection: Bool = Preference.bool(for: .reverseVerticalScrollDirection)
   
   internal var observedPrefKeys: [Preference.Key] = [
     .enableToneMapping,
@@ -65,6 +66,7 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     .doubleClickAction,
     .horizontalScrollAction,
     .verticalScrollAction,
+    .reverseVerticalScrollDirection,
     .playlistShowMetadata,
     .playlistShowMetadataInMusicMode,
     .autoSwitchToMusicMode,
@@ -115,6 +117,10 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     case PK.playbackSpeedScrollAmount.rawValue:
       if let newValue = change[.newKey] as? Int {
         playbackSpeedScrollAmount = newValue.clamped(to: 1...4)
+      }
+    case PK.reverseVerticalScrollDirection.rawValue:
+      if let newValue = change[.newKey] as? Bool {
+        reverseVerticalScrollDirection = newValue
       }
     case PK.singleClickAction.rawValue:
       if let newValue = change[.newKey] as? Int {
@@ -421,11 +427,19 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     PluginInputManager.handle(
       input: PluginInputManager.Input.otherMouse, event: .mouseUp, player: player,
       arguments: mouseEventArgs(event), defaultHandler: {
-      if event.type == .otherMouseUp {
-        self.performMouseAction(Preference.enum(for: .middleClickAction))
-      } else {
+      let actionKey: Preference.Key
+      switch event.buttonNumber {
+      case 2:
+        actionKey = .middleClickAction
+      case 3:
+        actionKey = .backClickAction
+      case 4:
+        actionKey = .forwardClickAction
+      default:
         super.otherMouseUp(with: event)
+        return
       }
+      self.performMouseAction(Preference.enum(for: actionKey))
     })
   }
 
@@ -433,6 +447,10 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
     switch action {
     case .pause:
       player.togglePause()
+    case .nextMedia:
+      player.navigateInPlaylist(nextMedia: true)
+    case .previousMedia:
+      player.navigateInPlaylist(nextMedia: false)
     default:
       break
     }
@@ -498,6 +516,10 @@ class PlayerWindowController: NSWindowController, NSWindowDelegate {
       deltaY = -deltaY
     } else {
       deltaX = -deltaX
+    }
+
+    if scrollDirection == .vertical && reverseVerticalScrollDirection {
+      deltaY = -deltaY
     }
 
     let delta = scrollDirection == .horizontal ? deltaX : deltaY
