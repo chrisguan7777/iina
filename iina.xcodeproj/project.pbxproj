@@ -2899,20 +2899,23 @@
 				TargetAttributes = {
 					49542972216C34950058F680 = {
 						CreatedOnToolsVersion = 10.1;
+						DevelopmentTeam = 85GP6UGC2R;
 						LastSwiftMigration = 1020;
-						ProvisioningStyle = Manual;
+						ProvisioningStyle = Automatic;
 					};
 					84EB1ED51D2F51D3004FA5A1 = {
 						CreatedOnToolsVersion = 7.3.1;
+						DevelopmentTeam = 85GP6UGC2R;
 						LastSwiftMigration = 1020;
 						ProvisioningStyle = Automatic;
 					};
 					E38558862A484A2D0083772D = {
 						CreatedOnToolsVersion = 14.3.1;
+						DevelopmentTeam = 85GP6UGC2R;
 					};
 					E3DE8DC91FD8166A0021921C = {
 						CreatedOnToolsVersion = 9.1;
-						DevelopmentTeam = 67CQ77V27R;
+						DevelopmentTeam = 85GP6UGC2R;
 						LastSwiftMigration = 1020;
 						ProvisioningStyle = Manual;
 					};
@@ -4720,7 +4723,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 51537C7229FA26DD00F9A472 /* Nightly.xcconfig */;
 			buildSettings = {
-				DEVELOPMENT_TEAM = 67CQ77V27R;
+				DEVELOPMENT_TEAM = 85GP6UGC2R;
 				SKIP_INSTALL = YES;
 			};
 			name = Nightly;
@@ -4762,7 +4765,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 51A0F0F629FA2C8E000130CF /* Beta.xcconfig */;
 			buildSettings = {
-				DEVELOPMENT_TEAM = 67CQ77V27R;
+				DEVELOPMENT_TEAM = 85GP6UGC2R;
 				SKIP_INSTALL = YES;
 			};
 			name = Beta;
@@ -4804,7 +4807,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 4964988C2919E47900CD61A5 /* Debug.xcconfig */;
 			buildSettings = {
-				DEVELOPMENT_TEAM = 67CQ77V27R;
+				DEVELOPMENT_TEAM = 85GP6UGC2R;
 				SKIP_INSTALL = YES;
 			};
 			name = Debug;
@@ -4813,7 +4816,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 4964988D2919E47900CD61A5 /* Release.xcconfig */;
 			buildSettings = {
-				DEVELOPMENT_TEAM = 67CQ77V27R;
+				DEVELOPMENT_TEAM = 85GP6UGC2R;
 				SKIP_INSTALL = YES;
 			};
 			name = Release;
