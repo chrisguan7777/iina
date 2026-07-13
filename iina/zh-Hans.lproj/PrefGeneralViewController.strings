@@ -34,6 +34,9 @@
 /* Class = "NSButtonCell"; title = "Track all played files in \"Open Recent\" menu"; ObjectID = "Ci8-j2-QS3"; */
 "Ci8-j2-QS3.title" = "将所有播放过的文件加入“最近打开”菜单";
 
+/* Class = "NSButtonCell"; title = "Open playlist by default"; ObjectID = "dpl-opn-cel"; */
+"dpl-opn-cel.title" = "默认打开播放列表";
+
 /* Class = "NSMenuItem"; title = "Daily"; ObjectID = "Ez8-qY-WAZ"; */
 "Ez8-qY-WAZ.title" = "每天";
 

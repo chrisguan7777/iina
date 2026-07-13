@@ -157,6 +157,8 @@ class MainWindowController: PlayerWindowController {
   var isVideoLoaded: Bool = false
 
   var shouldApplyInitialWindowSize = true
+  private var shouldApplyDefaultPlaylistVisibility = true
+  private var shouldOpenDefaultPlaylist = false
   var isWindowHidden: Bool = false
   var isWindowMiniaturizedDueToPip = false
 
@@ -1253,7 +1255,13 @@ class MainWindowController: PlayerWindowController {
     guard let window else { return }
     log("Showing window at \(window.frame)")
     let origin = window.frame.origin
+    var shouldScheduleDefaultPlaylistOpen = false
     super.showWindow(sender)
+    if shouldApplyDefaultPlaylistVisibility {
+      shouldApplyDefaultPlaylistVisibility = false
+      shouldOpenDefaultPlaylist = Preference.bool(for: .showPlaylistByDefault) && !player.isInMiniPlayer
+      shouldScheduleDefaultPlaylistOpen = shouldOpenDefaultPlaylist
+    }
     if #unavailable(macOS 26), Preference.bool(for: .enableWrongScreenWorkaround),
        NSScreen.screens.count > 1, window.frame.origin != origin {
       log("NSWindowController.showWindow changed origin from \(origin) to \(window.frame.origin)")
@@ -1307,10 +1315,17 @@ class MainWindowController: PlayerWindowController {
       p.lineBreakMode = .byTruncatingMiddle
       attrTitle.addAttribute(.paragraphStyle, value: p, range: NSRange(location: 0, length: attrTitle.length))
     }
+    if shouldScheduleDefaultPlaylistOpen {
+      DispatchQueue.main.async {
+        self.openDefaultPlaylistIfReady()
+      }
+    }
   }
 
   func windowWillClose(_ notification: Notification) {
     shouldApplyInitialWindowSize = true
+    shouldApplyDefaultPlaylistVisibility = true
+    shouldOpenDefaultPlaylist = false
     // Close PIP
     if pipStatus == .inPIP {
       exitPIP()
@@ -1457,6 +1472,7 @@ class MainWindowController: PlayerWindowController {
     }
     
     updateAdditionalInfo()
+    openDefaultPlaylistIfReady()
     player.events.emit(.windowFullscreenChanged, data: true)
   }
 
@@ -1499,6 +1515,7 @@ class MainWindowController: PlayerWindowController {
     videoView.needsLayout = true
     videoView.layoutSubtreeIfNeeded()
     forceDraw("failed to enter full screen mode")
+    openDefaultPlaylistIfReady()
   }
 
   /// The window is about to exit full screen mode.
@@ -3445,6 +3462,16 @@ class MainWindowController: PlayerWindowController {
         view.pleaseSwitchToTab(tab)
       }
     }
+  }
+
+  private func openDefaultPlaylistIfReady() {
+    guard shouldOpenDefaultPlaylist else { return }
+    // Opening the dock while AppKit is resizing the window for full screen can
+    // interfere with that transition. The full-screen callbacks try again.
+    if case .animating = fsState { return }
+    shouldOpenDefaultPlaylist = false
+    guard !player.isInMiniPlayer, sideBarStatus == .hidden else { return }
+    showPlaylistSidebar(force: true, hideIfAlreadyShown: false)
   }
 
   func showPluginSidebar(tab: String?, force: Bool = false, hideIfAlreadyShown: Bool = true) {

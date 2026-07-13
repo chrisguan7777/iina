@@ -101,6 +101,7 @@ struct Preference {
     static let screenshotShowPreview = Key("screenshotShowPreview")
 
     static let playlistAutoAdd = Key("playlistAutoAdd")
+    static let showPlaylistByDefault = Key("showPlaylistByDefault")
     static let playlistAutoPlayNext = Key("playlistAutoPlayNext")
     static let playlistShowMetadata = Key("playlistShowMetadata")
     static let playlistShowMetadataInMusicMode = Key("playlistShowMetadataInMusicMode")
@@ -880,6 +881,7 @@ struct Preference {
     .playWhenEnteringFullScreen: false,
 
     .playlistAutoAdd: true,
+    .showPlaylistByDefault: false,
     .playlistAutoPlayNext: true,
     .playlistShowMetadata: true,
     .playlistShowMetadataInMusicMode: true,
