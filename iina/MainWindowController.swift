@@ -334,16 +334,16 @@ class MainWindowController: PlayerWindowController {
   /// layer to the view during a playlist dock or undock animation.
   private var playlistDockVideoLayerAutoresizingMask: CAAutoresizingMask?
 
-  private enum PlaylistDockResizeAxis {
+  private enum PlaylistDockResizeHandle {
     case width
     case height
+    case corner
   }
 
-  /// The dimension driving the current user-initiated resize. Keep this
-  /// stable for the whole gesture; comparing against the previously adjusted
-  /// frame on every callback can alternate between width and height and make
-  /// the window visibly jump.
-  private var playlistDockLiveResizeAxis: PlaylistDockResizeAxis?
+  /// The edge or corner driving the current user-initiated resize. Detect it
+  /// once at the start of the gesture so feedback from an adjusted frame does
+  /// not change the resize behavior underneath the pointer.
+  private var playlistDockLiveResizeHandle: PlaylistDockResizeHandle?
 
   enum PIPStatus {
     case notInPIP
@@ -1845,28 +1845,35 @@ class MainWindowController: PlayerWindowController {
 
         // The dock has a fixed width, so constrain the video portion rather
         // than applying one proportional aspect ratio to the entire window.
-        let resizeAxis: PlaylistDockResizeAxis
-        if sender.inLiveResize {
-          if let liveResizeAxis = playlistDockLiveResizeAxis {
-            resizeAxis = liveResizeAxis
-          } else {
-            resizeAxis = widthChange >= heightChange ? .width : .height
-            playlistDockLiveResizeAxis = resizeAxis
-          }
+        let resizeHandle: PlaylistDockResizeHandle
+        if sender.inLiveResize, let liveResizeHandle = playlistDockLiveResizeHandle {
+          resizeHandle = liveResizeHandle
+        } else if widthChange > 0, heightChange > 0 {
+          resizeHandle = .corner
+        } else if widthChange >= heightChange {
+          resizeHandle = .width
         } else {
-          resizeAxis = widthChange >= heightChange ? .width : .height
+          resizeHandle = .height
         }
 
-        switch resizeAxis {
+        let minimumVideoHeight = max(minSize.height, minSize.width / videoAspect)
+        switch resizeHandle {
         case .width:
-          adjustedSize.width = max(frameSize.width, playlistDockWidth + minSize.width)
+          let minimumWindowWidth = playlistDockWidth + minimumVideoHeight * videoAspect
+          adjustedSize.width = max(frameSize.width, minimumWindowWidth)
           adjustedSize.height = (adjustedSize.width - playlistDockWidth) / videoAspect
-          if adjustedSize.height < minSize.height {
-            adjustedSize.height = minSize.height
-            adjustedSize.width = adjustedSize.height * videoAspect + playlistDockWidth
-          }
         case .height:
-          adjustedSize.height = max(frameSize.height, minSize.height)
+          adjustedSize.height = max(frameSize.height, minimumVideoHeight)
+          adjustedSize.width = adjustedSize.height * videoAspect + playlistDockWidth
+        case .corner:
+          // A corner drag supplies both a target width and height. Project
+          // that point onto W = videoAspect * H + dockWidth instead of making
+          // one dimension arbitrarily follow the pointer and letting the
+          // other visibly fall behind it.
+          let targetVideoWidth = frameSize.width - playlistDockWidth
+          let projectedHeight = (videoAspect * targetVideoWidth + frameSize.height) /
+            (videoAspect * videoAspect + 1)
+          adjustedSize.height = max(projectedHeight, minimumVideoHeight)
           adjustedSize.width = adjustedSize.height * videoAspect + playlistDockWidth
         }
         return adjustedSize
@@ -1971,13 +1978,29 @@ class MainWindowController: PlayerWindowController {
   }
 
   func windowWillStartLiveResize(_ notification: Notification) {
-    playlistDockLiveResizeAxis = nil
+    playlistDockLiveResizeHandle = nil
+    if playlistDockWidth > 0, let window {
+      let pointer = NSEvent.mouseLocation
+      let frame = window.frame
+      let distanceToVerticalEdge = min(abs(pointer.x - frame.minX), abs(pointer.x - frame.maxX))
+      let distanceToHorizontalEdge = min(abs(pointer.y - frame.minY), abs(pointer.y - frame.maxY))
+      let cornerHitRadius: CGFloat = 24
+
+      if distanceToVerticalEdge <= cornerHitRadius,
+         distanceToHorizontalEdge <= cornerHitRadius {
+        playlistDockLiveResizeHandle = .corner
+      } else if distanceToVerticalEdge < distanceToHorizontalEdge {
+        playlistDockLiveResizeHandle = .width
+      } else {
+        playlistDockLiveResizeHandle = .height
+      }
+    }
     videoView.videoLayer.inLiveResize = true
   }
 
   // resize framebuffer in videoView after resizing.
   func windowDidEndLiveResize(_ notification: Notification) {
-    playlistDockLiveResizeAxis = nil
+    playlistDockLiveResizeHandle = nil
     // Must not access mpv while it is asynchronously processing stop and quit commands.
     // See comments in windowWillExitFullScreen for details.
     guard player.info.state.active else { return }
