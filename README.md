@@ -1,3 +1,33 @@
+# IINA 小改版 / A Small IINA Modification
+
+## 中文说明
+
+这是一个基于 [IINA](https://github.com/iina/iina) 的小幅修改版本，保留 IINA 原有的播放器功能，并针对播放列表和鼠标操作加入了一些使用体验上的调整。
+
+目前新增的功能：
+
+- 将播放列表改为停靠在主播放窗口右侧，避免覆盖视频画面；打开或关闭播放列表时，原有视频区域保持位置不变。
+- 播放列表打开时，主窗口中的其他控制按钮仍然保持显示。
+- 在“设置 → 通用 → 播放列表”中增加“默认打开播放列表”选项。
+- 在“设置 → 控制”中增加纵向滚动方向反转选项，方便适配不同的鼠标和触控板滚动习惯。
+- 增加鼠标前进键和后退键的单击动作设置，默认分别播放下一个文件和上一个文件。
+- 为上述新增设置补充项目现有全部语言版本的本地化文本。
+
+## English
+
+This is a small modification of [IINA](https://github.com/iina/iina). It retains IINA's original playback features while adding a few usability improvements for the playlist and mouse controls.
+
+Changes in this version:
+
+- The playlist is docked to the right side of the main playback window instead of covering the video. Opening or closing it keeps the original video area in place.
+- Other controls in the main window remain visible while the playlist is open.
+- Added an **Open playlist by default** option under **Settings → General → Playlist**.
+- Added an option under **Settings → Control** to reverse the vertical scrolling direction for different mouse and trackpad preferences.
+- Added configurable actions for the mouse forward and back buttons. They play the next and previous files by default.
+- Added localization for these new settings across all languages currently included in the project.
+
+---
+
 <p align="center">
 <img height="256" src="https://github.com/iina/iina/raw/master/iina/Assets.xcassets/AppIcon.appiconset/iina-icon-256.png">
 </p>
@@ -144,5 +174,3 @@ IINA is always looking for contributions, whether it's through bug reports, code
 > 🚀 **Interested in creating an IINA plugin?**
 > 
 > Start by exploring the existing plugins here to understand patterns and best practices. Once you’ve built your own plugin, please contribute back by adding it to this README so others can discover and use it.
-
-

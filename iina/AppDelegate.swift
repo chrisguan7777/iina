@@ -200,6 +200,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     // Must setup preferences before logging so log level is set correctly.
     registerUserDefaultValues()
 
+    // IINA-N is maintained independently and must never install updates from IINA's official feed.
+    // Force both Sparkle update mechanisms off on every launch, including for users whose existing
+    // preferences enabled them before installing this build.
+    updaterController.updater.automaticallyChecksForUpdates = false
+    updaterController.updater.automaticallyDownloadsUpdates = false
+
     observedPrefKeys.forEach { key in
       UserDefaults.standard.addObserver(self, forKeyPath: key.rawValue, options: .new, context: nil)
     }
