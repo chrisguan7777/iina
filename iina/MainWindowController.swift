@@ -329,11 +329,21 @@ class MainWindowController: PlayerWindowController {
   /// and the window's left edge unchanged.
   private var playlistDockWindowExpansion: CGFloat = 0
 
-  /// The video layer normally follows changes to the window's backing layer.
-  /// While the playlist is docked, however, the playback view is deliberately
-  /// narrower than the window. Preserve the normal mask while temporarily
-  /// keeping the OpenGL layer pinned to the playback view's bounds.
+  /// The video layer normally follows changes to the playback view using its
+  /// autoresizing mask. Preserve that mask only while temporarily pinning the
+  /// layer to the view during a playlist dock or undock animation.
   private var playlistDockVideoLayerAutoresizingMask: CAAutoresizingMask?
+
+  private enum PlaylistDockResizeAxis {
+    case width
+    case height
+  }
+
+  /// The dimension driving the current user-initiated resize. Keep this
+  /// stable for the whole gesture; comparing against the previously adjusted
+  /// frame on every callback can alternate between width and height and make
+  /// the window visibly jump.
+  private var playlistDockLiveResizeAxis: PlaylistDockResizeAxis?
 
   enum PIPStatus {
     case notInPIP
@@ -1605,7 +1615,11 @@ class MainWindowController: PlayerWindowController {
     // window frame to expand. Add that space after returning to windowed mode.
     if playlistDockWidth > 0, playlistDockWindowExpansion == 0,
        let dockedFrame = windowFrameForShowingPlaylistDock(width: playlistDockWidth) {
-      window?.aspectRatio = .zero
+      // Clear the proportional aspect-ratio constraint without assigning a
+      // zero aspect ratio. AppKit can turn a zero ratio into an effectively
+      // infinite frame while processing an interactive resize and crash in
+      // NSWindow._adjustNeedsDisplayRegionForNewFrame.
+      window?.resizeIncrements = NSSize(width: 1, height: 1)
       window?.setFrame(dockedFrame, display: true, animate: false)
     }
 
@@ -1831,14 +1845,27 @@ class MainWindowController: PlayerWindowController {
 
         // The dock has a fixed width, so constrain the video portion rather
         // than applying one proportional aspect ratio to the entire window.
-        if widthChange >= heightChange {
+        let resizeAxis: PlaylistDockResizeAxis
+        if sender.inLiveResize {
+          if let liveResizeAxis = playlistDockLiveResizeAxis {
+            resizeAxis = liveResizeAxis
+          } else {
+            resizeAxis = widthChange >= heightChange ? .width : .height
+            playlistDockLiveResizeAxis = resizeAxis
+          }
+        } else {
+          resizeAxis = widthChange >= heightChange ? .width : .height
+        }
+
+        switch resizeAxis {
+        case .width:
           adjustedSize.width = max(frameSize.width, playlistDockWidth + minSize.width)
           adjustedSize.height = (adjustedSize.width - playlistDockWidth) / videoAspect
           if adjustedSize.height < minSize.height {
             adjustedSize.height = minSize.height
             adjustedSize.width = adjustedSize.height * videoAspect + playlistDockWidth
           }
-        } else {
+        case .height:
           adjustedSize.height = max(frameSize.height, minSize.height)
           adjustedSize.width = adjustedSize.height * videoAspect + playlistDockWidth
         }
@@ -1855,9 +1882,10 @@ class MainWindowController: PlayerWindowController {
   func windowDidResize(_ notification: Notification) {
     guard let window = window else { return }
 
-    if playlistDockWidth > 0 {
-      syncPlaylistDockVideoLayerSize()
-    }
+    // This is a no-op during normal live resizing. The OpenGL layer's native
+    // autoresizing behavior must remain active then to keep its drawable and
+    // the asynchronously rendered mpv frame in the same display cycle.
+    syncPlaylistDockVideoLayerSize()
     
     if case .animating(_, _, _) = fsState {
       forceDraw("window resized during animated enter or exit full screen")
@@ -1943,11 +1971,13 @@ class MainWindowController: PlayerWindowController {
   }
 
   func windowWillStartLiveResize(_ notification: Notification) {
+    playlistDockLiveResizeAxis = nil
     videoView.videoLayer.inLiveResize = true
   }
 
   // resize framebuffer in videoView after resizing.
   func windowDidEndLiveResize(_ notification: Notification) {
+    playlistDockLiveResizeAxis = nil
     // Must not access mpv while it is asynchronously processing stop and quit commands.
     // See comments in windowWillExitFullScreen for details.
     guard player.info.state.active else { return }
@@ -2325,8 +2355,8 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - UI: Side bar
 
-  /// Prevent the OpenGL layer from independently following the window's
-  /// backing layer while the playlist occupies a separate dock on the right.
+  /// Temporarily prevent the OpenGL layer from independently following its
+  /// backing layer while the playlist dock layout is being animated.
   private func beginPlaylistDockVideoLayerSizeLock() {
     let layer = videoView.videoLayer
     if playlistDockVideoLayerAutoresizingMask == nil {
@@ -2343,7 +2373,7 @@ class MainWindowController: PlayerWindowController {
   }
 
   /// Keep the model and presentation geometry of the OpenGL layer equal to
-  /// the Auto Layout-controlled video view throughout the dock animation.
+  /// the Auto Layout-controlled video view throughout a dock animation.
   private func syncPlaylistDockVideoLayerSize() {
     guard playlistDockVideoLayerAutoresizingMask != nil else { return }
 
@@ -2356,8 +2386,8 @@ class MainWindowController: PlayerWindowController {
     CATransaction.commit()
   }
 
-  /// Restore IINA's normal layer resizing behavior after the playlist and
-  /// window have both returned to their undocked geometry.
+  /// Restore IINA's normal layer resizing behavior after a playlist dock or
+  /// undock animation finishes.
   private func endPlaylistDockVideoLayerSizeLock() {
     guard let autoresizingMask = playlistDockVideoLayerAutoresizingMask else { return }
 
@@ -2444,7 +2474,7 @@ class MainWindowController: PlayerWindowController {
       playlistDockTargetFrame = windowFrameForShowingPlaylistDock(width: width)
       // A fixed-width dock cannot be represented by NSWindow's proportional
       // aspectRatio. windowWillResize handles the video aspect while docked.
-      window?.aspectRatio = .zero
+      window?.resizeIncrements = NSSize(width: 1, height: 1)
       showUI()
       destroyTimer()
     } else {
@@ -2491,7 +2521,9 @@ class MainWindowController: PlayerWindowController {
       self.sidebarAnimationState = .shown
       self.sideBarStatus = type
       if isPlaylist {
-        self.syncPlaylistDockVideoLayerSize()
+        // The transition is over. Restore ViewLayer's native autoresizing so
+        // live window resizing follows the same smooth path as upstream IINA.
+        self.endPlaylistDockVideoLayerSizeLock()
       }
       self.window?.resetCursorRects()
     }
@@ -2502,6 +2534,11 @@ class MainWindowController: PlayerWindowController {
     let currWidth = sideBarWidthConstraint.constant
     let isHidingPlaylist = playlistDockWidth > 0
     let playlistUndockTargetFrame = isHidingPlaylist ? windowFrameForHidingPlaylistDock() : nil
+    if isHidingPlaylist {
+      // Pin the layer only for the undock animation. It normally has already
+      // returned to native autoresizing after the dock animation completed.
+      beginPlaylistDockVideoLayerSizeLock()
+    }
     // The macOS setting could change at any point in time. Remember which type of animation is
     // being used. Avoid using fading when disabling animations as that animation will initially
     // malfunction if used with a short duration.
@@ -2946,7 +2983,11 @@ class MainWindowController: PlayerWindowController {
 
     // set aspect ratio
     let originalVideoSize = NSSize(width: width, height: height)
-    window.aspectRatio = playlistDockWidth > 0 ? .zero : originalVideoSize
+    if playlistDockWidth > 0 {
+      window.resizeIncrements = NSSize(width: 1, height: 1)
+    } else {
+      window.aspectRatio = originalVideoSize
+    }
     pip.aspectRatio = originalVideoSize
 
     var rect: NSRect
