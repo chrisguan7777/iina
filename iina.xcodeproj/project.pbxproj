@@ -4742,6 +4742,7 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/deps/lib",
 				);
+				MARKETING_VERSION = 1.4.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.chrisguan.iina;
 				SKIP_INSTALL = NO;
 			};
@@ -4784,6 +4785,7 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/deps/lib",
 				);
+				MARKETING_VERSION = 1.4.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.chrisguan.iina;
 				SKIP_INSTALL = NO;
 			};
@@ -4838,6 +4840,7 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/deps/lib",
 				);
+				MARKETING_VERSION = 1.4.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.chrisguan.iina;
 				SKIP_INSTALL = NO;
 			};
@@ -4857,6 +4860,7 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/deps/lib",
 				);
+				MARKETING_VERSION = 1.4.5;
 				PRODUCT_BUNDLE_IDENTIFIER = com.chrisguan.iina;
 				SKIP_INSTALL = NO;
 			};
