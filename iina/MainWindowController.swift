@@ -386,7 +386,8 @@ class MainWindowController: PlayerWindowController {
     .useLegacyFullScreen,
     .displayTimeAndBatteryInFullScreen,
     .controlBarToolbarButtons,
-    .alwaysShowOnTopIcon
+    .alwaysShowOnTopIcon,
+    .useFreeWindowResize
   ]
 
   override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
@@ -440,6 +441,8 @@ class MainWindowController: PlayerWindowController {
       }
     case PK.alwaysShowOnTopIcon.rawValue:
       updateOnTopIcon()
+    case PK.useFreeWindowResize.rawValue:
+      updateWindowAspectRatio()
     default:
       return
     }
@@ -599,7 +602,7 @@ class MainWindowController: PlayerWindowController {
       window.setFrame(wf, display: false)
     }
 
-    window.aspectRatio = AppData.sizeWhenNoVideo
+    updateWindowAspectRatio(AppData.sizeWhenNoVideo)
 
     // sidebar views
     sideBarView.isHidden = true
@@ -1794,7 +1797,7 @@ class MainWindowController: PlayerWindowController {
     }
     // then animate to the original frame
     window.setFrame(framePriorToBeingInFullscreen, display: true, animate: useAnimation)
-    window.aspectRatio = aspectRatio
+    updateWindowAspectRatio(aspectRatio)
     // call delegate
     windowDidExitFullScreen(Notification(name: .iinaLegacyFullScreen))
   }
@@ -1856,8 +1859,33 @@ class MainWindowController: PlayerWindowController {
 
   // MARK: - Window delegate: Size
 
+  /// Apply IINA's normal video aspect-ratio constraint unless the playlist
+  /// dock or free-window mode needs the outer window to resize independently.
+  private func updateWindowAspectRatio(_ requestedAspectRatio: NSSize? = nil) {
+    guard let window else { return }
+    if playlistDockWidth > 0 || Preference.bool(for: .useFreeWindowResize) {
+      window.resizeIncrements = NSSize(width: 1, height: 1)
+      return
+    }
+
+    let aspectRatio: NSSize
+    if let requestedAspectRatio {
+      aspectRatio = requestedAspectRatio
+    } else {
+      let videoSize = player.videoSizeForDisplay
+      aspectRatio = NSSize(width: videoSize.0, height: videoSize.1)
+    }
+    window.aspectRatio = aspectRatio.width > 0 && aspectRatio.height > 0 ?
+      aspectRatio : AppData.sizeWhenNoVideo
+  }
+
   func windowWillResize(_ sender: NSWindow, to frameSize: NSSize) -> NSSize {
     guard let window = window else { return frameSize }
+
+    if Preference.bool(for: .useFreeWindowResize), fsState == .windowed {
+      return NSSize(width: max(frameSize.width, playlistDockWidth + minSize.width),
+                    height: max(frameSize.height, minSize.height))
+    }
 
     if playlistDockWidth > 0, fsState == .windowed {
       let videoSize = player.videoSizeForDisplay
@@ -2627,10 +2655,7 @@ class MainWindowController: PlayerWindowController {
           self.playlistDockSeparatorView.isHidden = true
           self.playlistDockWidth = 0
           self.playlistDockWindowExpansion = 0
-          let videoSize = self.player.videoSizeForDisplay
-          if videoSize.0 > 0, videoSize.1 > 0 {
-            self.window?.aspectRatio = NSSize(width: videoSize.0, height: videoSize.1)
-          }
+          self.updateWindowAspectRatio()
           self.updateWindowParametersForMPV()
           self.updateTimer()
           self.endPlaylistDockVideoLayerSizeLock()
@@ -3033,17 +3058,15 @@ class MainWindowController: PlayerWindowController {
 
     // set aspect ratio
     let originalVideoSize = NSSize(width: width, height: height)
-    if playlistDockWidth > 0 {
-      window.resizeIncrements = NSSize(width: 1, height: 1)
-    } else {
-      window.aspectRatio = originalVideoSize
-    }
+    updateWindowAspectRatio(originalVideoSize)
     pip.aspectRatio = originalVideoSize
 
     var rect: NSRect
     let needResizeWindow: Bool
 
     let frame = fsState.priorWindowedFrame ?? window.frame
+    let keepCurrentWindowFrame = Preference.bool(for: .useFreeWindowResize) &&
+      !shouldApplyInitialWindowSize
 
     if player.info.justStartedFile {
       // Many settings can require the window to be resized/repositioned:
@@ -3066,7 +3089,13 @@ class MainWindowController: PlayerWindowController {
       needResizeWindow = true
     }
 
-    if needResizeWindow {
+    if keepCurrentWindowFrame {
+      // Once the window has received its normal initial size, keep its exact
+      // frame across playlist changes and video reconfigurations. mpv's
+      // keepaspect option scales the new video inside this stable viewport.
+      rect = frame
+      log("Keeping current window frame for free-window mode: \(rect)")
+    } else if needResizeWindow {
       log("Need to resize window")
       // get videoSize on screen
       var videoSize = originalVideoSize
@@ -3139,6 +3168,10 @@ class MainWindowController: PlayerWindowController {
     if fsState.isFullscreen {
       log("In full screen mode, setting prior window frame")
       fsState.priorWindowedFrame = rect
+    } else if keepCurrentWindowFrame {
+      // Avoid even a same-frame animated setFrame call. This guarantees that
+      // advancing through a playlist cannot move or resize the outer window.
+      updateWindowParametersForMPV(withFrame: rect)
     } else {
       let rectBefore = rect
       rect = rect.constrain(in: screenRect)

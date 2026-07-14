@@ -139,6 +139,7 @@ struct Preference {
     static let initialWindowSizePosition = Key("initialWindowSizePosition")
     static let resizeWindowTiming = Key("resizeWindowTiming")
     static let resizeWindowOption = Key("resizeWindowOption")
+    static let useFreeWindowResize = Key("useFreeWindowResize")
 
     static let oscPosition = Key("oscPosition")
     static let disablePlaySliderScrolling = Key("disablePlaySliderScrolling")
@@ -893,6 +894,7 @@ struct Preference {
     .initialWindowSizePosition: "",
     .resizeWindowTiming: ResizeWindowTiming.onlyWhenOpen.rawValue,
     .resizeWindowOption: ResizeWindowOption.videoSize10.rawValue,
+    .useFreeWindowResize: false,
     .showRemainingTime: false,
     .scaleRemainingTime: false,
     .timeDisplayPrecision: 0,
